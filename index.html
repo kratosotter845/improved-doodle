@@ -3,746 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Nishchal Gurram — CS 180 Portfolio</title>
-
+  
+  <!-- Inter font for clean, modern typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    :root {
-      --bg-dark: #0a0e1a;
-      --bg-surface: #0d1527;
-      --bg-surface-elevated: #131d36;
-      --bg-chip: rgba(139, 92, 246, 0.12);
-      --card-border: rgba(139, 92, 246, 0.22);
-      --card-border-hover: rgba(168, 85, 247, 0.55);
-      --accent-purple: #8b5cf6;
-      --accent-blue: #3b82f6;
-      --accent-cyan: #38bdf8;
-      --accent-gradient: linear-gradient(
-        135deg,
-        #7928ca 0%,
-        #8b5cf6 50%,
-        #3b82f6 100%
-      );
-      --glow-purple: rgba(139, 92, 246, 0.3);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --max-width: 1040px;
-      --header-height: 72px;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --radius-full: 9999px;
-      --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--header-height) + 28px);
-    }
-
-    body {
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      background-image:
-        radial-gradient(
-          ellipse 75% 45% at 50% -5%,
-          rgba(121, 40, 202, 0.24),
-          transparent 70%
-        ),
-        radial-gradient(
-          ellipse 55% 40% at 85% 55%,
-          rgba(59, 130, 246, 0.16),
-          transparent 60%
-        ),
-        radial-gradient(
-          ellipse 50% 35% at 15% 85%,
-          rgba(139, 92, 246, 0.14),
-          transparent 60%
-        );
-      background-attachment: fixed;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .skip-link {
-      position: fixed;
-      top: -5rem;
-      left: 1rem;
-      z-index: 200;
-      background: #ffffff;
-      color: #0a0e1a;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
-    }
-
-    .skip-link:focus {
-      top: 0.5rem;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      min-height: var(--header-height);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background-color: rgba(10, 14, 26, 0.85);
-      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
-      display: flex;
-      align-items: center;
-    }
-
-    .nav-container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .brand-logo {
-      flex-shrink: 0;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .brand-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.25rem 0.6rem;
-      background: linear-gradient(
-        135deg,
-        rgba(121, 40, 202, 0.3),
-        rgba(59, 130, 246, 0.3)
-      );
-      border: 1px solid rgba(139, 92, 246, 0.45);
-      color: #d8b4fe;
-      border-radius: var(--radius-sm);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.1rem;
-      list-style: none;
-    }
-
-    .nav-link {
-      display: inline-block;
-      font-size: 0.79rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.45rem 0.5rem;
-      border-radius: var(--radius-sm);
-      transition: var(--transition-smooth);
-      white-space: nowrap;
-    }
-
-    .nav-link:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    .nav-link:focus-visible,
-    .brand-logo:focus-visible {
-      outline: 2px solid var(--accent-cyan);
-      outline-offset: 4px;
-    }
-
-    .nav-link.citation-btn {
-      color: #d8b4fe;
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      background: rgba(121, 40, 202, 0.15);
-      margin-left: 0.4rem;
-    }
-
-    .nav-link.citation-btn:hover {
-      background: rgba(121, 40, 202, 0.32);
-      border-color: rgba(168, 85, 247, 0.7);
-      color: #ffffff;
-      box-shadow: 0 0 16px -2px var(--glow-purple);
-    }
-
-    .main-content {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 5rem;
-      flex: 1;
-    }
-
-    .hero-section {
-      padding: 3rem 2.25rem;
-      background: linear-gradient(
-        145deg,
-        rgba(13, 21, 39, 0.95),
-        rgba(19, 29, 54, 0.8)
-      );
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-lg);
-      box-shadow:
-        0 20px 44px -16px rgba(0, 0, 0, 0.65),
-        0 0 40px -8px var(--glow-purple);
-      margin-bottom: 3.5rem;
-    }
-
-    .hero-top {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2.25rem;
-      align-items: center;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid rgba(139, 92, 246, 0.18);
-      margin-bottom: 2.25rem;
-    }
-
-    .avatar-wrapper {
-      position: relative;
-      width: 160px;
-      height: 160px;
-      flex-shrink: 0;
-    }
-
-    .avatar-halo {
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      background: var(--accent-gradient);
-      filter: blur(7px);
-      opacity: 0.75;
-      animation: pulseGlow 4s infinite alternate ease-in-out;
-    }
-
-    .profile-photo {
-      display: block;
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: 50% 38%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-    }
-
-    @keyframes pulseGlow {
-      0% {
-        opacity: 0.55;
-        transform: scale(0.98);
-      }
-
-      100% {
-        opacity: 0.9;
-        transform: scale(1.02);
-      }
-    }
-
-    .hero-heading-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      min-width: 0;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan);
-    }
-
-    .hero-eyebrow::before {
-      content: "";
-      display: inline-block;
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
-    }
-
-    .hero-title {
-      font-size: 2.45rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: #ffffff;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.25rem;
-    }
-
-    .meta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.8rem;
-      border-radius: var(--radius-full);
-      font-size: 0.82rem;
-      font-weight: 600;
-      background: var(--bg-chip);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      color: #e9d5ff;
-    }
-
-    .meta-badge svg {
-      flex-shrink: 0;
-    }
-
-    .meta-badge-blue {
-      background: rgba(59, 130, 246, 0.12);
-      border-color: rgba(59, 130, 246, 0.35);
-      color: #bfdbfe;
-    }
-
-    .about-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
-
-    .about-card {
-      background: rgba(10, 14, 26, 0.65);
-      border: 1px solid rgba(139, 92, 246, 0.16);
-      border-radius: var(--radius-md);
-      padding: 1.25rem 1.4rem;
-      transition: var(--transition-smooth);
-      position: relative;
-    }
-
-    .about-card:hover {
-      border-color: rgba(168, 85, 247, 0.45);
-      background: rgba(10, 14, 26, 0.85);
-      transform: translateY(-2px);
-    }
-
-    .about-card-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 700;
-      color: var(--accent-cyan);
-      margin-bottom: 0.45rem;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .about-card p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      line-height: 1.65;
-    }
-
-    .section-header-block {
-      margin-bottom: 1.85rem;
-    }
-
-    .section-header-block h2 {
-      font-size: 1.6rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .section-header-block p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      margin-top: 0.3rem;
-    }
-
-    .outcomes-container {
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-      margin-bottom: 3.5rem;
-    }
-
-    .outcome-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 1.65rem 1.85rem;
-      transition: var(--transition-smooth);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .outcome-card::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: var(--accent-gradient);
-      opacity: 0.8;
-    }
-
-    .outcome-card:hover {
-      border-color: var(--card-border-hover);
-      transform: translateY(-2px);
-      box-shadow:
-        0 12px 30px -10px rgba(0, 0, 0, 0.6),
-        0 0 25px -4px var(--glow-purple);
-    }
-
-    .outcome-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #c084fc;
-      margin-bottom: 0.5rem;
-      display: inline-block;
-    }
-
-    .outcome-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.45;
-      margin-bottom: 1.15rem;
-    }
-
-    .outcome-content {
-      color: #cbd5e1;
-      font-size: 0.96rem;
-      line-height: 1.8;
-    }
-
-    .outcome-content p {
-      overflow-wrap: break-word;
-    }
-
-    .outcome-content p + p {
-      margin-top: 1rem;
-    }
-
-    .outcome-content strong {
-      color: #f1eaff;
-      font-weight: 650;
-    }
-
-    .researched-outcomes .study-block {
-      margin: 1.5rem 0;
-    }
-
-    .researched-outcomes h4 {
-      color: #e9d5ff;
-      font-size: 1.08rem;
-      line-height: 1.5;
-      margin-bottom: 0.85rem;
-    }
-
-    .researched-outcomes .study-source {
-      font-size: 0.85rem;
-      line-height: 1.65;
-      color: #aab8cd;
-      margin-top: 1rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid rgba(139, 92, 246, 0.22);
-    }
-
-    .researched-outcomes a {
-      color: #a5d8ff;
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-      overflow-wrap: anywhere;
-    }
-
-    .researched-outcomes a:hover {
-      color: #e9d5ff;
-    }
-
-    .researched-outcomes a:focus-visible {
-      outline: 2px solid #38bdf8;
-      outline-offset: 4px;
-    }
-
-    .ethics-cases {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .researched-outcomes .ethics-case {
-      margin: 0;
-      min-width: 0;
-      padding: 1.25rem;
-      border: 1px solid rgba(139, 92, 246, 0.3);
-      border-radius: 14px;
-      background: rgba(10, 14, 26, 0.55);
-      overflow-wrap: anywhere;
-    }
-
-    .ethics-reflection {
-      margin-top: 1.75rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--card-border);
-    }
-
-    .citations-section {
-      background: linear-gradient(155deg, #0d1527 0%, #15102a 100%);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem 2rem;
-      margin-bottom: 3.5rem;
-      box-shadow: 0 16px 40px -15px rgba(0, 0, 0, 0.6);
-    }
-
-    .citations-section h2 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 0.6rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .citations-section h2 svg {
-      flex-shrink: 0;
-    }
-
-    .citations-section p.subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-      max-width: 820px;
-    }
-
-    .citation-box {
-      background: rgba(10, 14, 26, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-md);
-      padding: 1.5rem 1.75rem;
-    }
-
-    .citation-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.25rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-      margin-bottom: 1.35rem;
-    }
-
-    .citation-meta-item span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cyan);
-      font-weight: 700;
-      display: block;
-    }
-
-    .citation-meta-item strong {
-      font-size: 0.95rem;
-      color: #f8fafc;
-      margin-top: 0.2rem;
-      display: block;
-    }
-
-    .citation-field {
-      margin-bottom: 1.25rem;
-    }
-
-    .citation-field-title {
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #e2e8f0;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .citation-field p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .transcript-wrapper {
-      margin-top: 1.5rem;
-    }
-
-    .transcript-box {
-      background: #070a14;
-      border: 1px solid rgba(139, 92, 246, 0.25);
-      border-radius: var(--radius-sm);
-      padding: 1.25rem;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      line-height: 1.65;
-      max-height: 380px;
-      overflow-y: auto;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .site-footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      background-color: #070a14;
-      padding: 2.25rem 1.5rem;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-dim);
-    }
-
-    .site-footer span {
-      color: var(--text-muted);
-    }
-
-    @media (max-width: 980px) {
-      .site-header {
-        padding: 0.75rem 0;
-      }
-
-      .nav-container {
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-
-      .nav-links {
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      html {
-        scroll-padding-top: 9rem;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .hero-top {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-
-      .hero-heading-group {
-        align-items: center;
-      }
-
-      .meta-badges {
-        justify-content: center;
-      }
-
-      .about-cards-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 760px) {
-      .ethics-cases {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      html {
-        scroll-padding-top: 10rem;
-      }
-
-      .nav-container nav {
-        width: 100%;
-      }
-
-      .nav-links {
-        gap: 0.1rem;
-      }
-
-      .nav-link {
-        font-size: 0.73rem;
-        padding: 0.35rem 0.5rem;
-      }
-
-      .hero-section {
-        padding: 2rem 1.25rem;
-      }
-
-      .hero-title {
-        font-size: 1.85rem;
-      }
-
-      .outcome-card {
-        padding: 1.35rem 1.25rem;
-      }
-
-      .outcome-card h3 {
-        font-size: 1.05rem;
-      }
-
-      .citations-section {
-        padding: 1.5rem 1rem;
-      }
-
-      .citation-box {
-        padding: 1.15rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-  </style>
+:root { --bg-dark: #0a0e1a; --bg-surface: #0d1527; --bg-surface-elevated: #131d36; --bg-chip: rgba(139, 92, 246, 0.12); --card-border: rgba(139, 92, 246, 0.22); --card-border-hover: rgba(168, 85, 247, 0.55); --accent-purple: #8b5cf6; --accent-vibrant-purple: #7928ca; --accent-blue: #3b82f6; --accent-cyan: #38bdf8; --accent-gradient: linear-gradient(135deg, #7928ca 0%, #8b5cf6 50%, #3b82f6 100%); --glow-purple: rgba(139, 92, 246, 0.3); --glow-blue: rgba(59, 130, 246, 0.22); --text-main: #f8fafc; --text-muted: #94a3b8; --text-dim: #64748b; --text-highlight: #c084fc; --max-width: 1040px; --header-height: 72px; --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-full: 9999px; --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + 28px); }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; background-image: radial-gradient(ellipse 75% 45% at 50% -5%, rgba(121, 40, 202, 0.24), transparent 70%), radial-gradient(ellipse 55% 40% at 85% 55%, rgba(59, 130, 246, 0.16), transparent 60%), radial-gradient(ellipse 50% 35% at 15% 85%, rgba(139, 92, 246, 0.14), transparent 60%); background-attachment: fixed; min-height: 100vh; display: flex; flex-direction: column; }
+.site-header { position: sticky; top: 0; z-index: 100; height: var(--header-height); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background-color: rgba(10, 14, 26, 0.85); border-bottom: 1px solid rgba(139, 92, 246, 0.2); display: flex; align-items: center; }
+.nav-container { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+.brand-logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--text-main); text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+.brand-badge { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.6rem; background: linear-gradient(135deg, rgba(121, 40, 202, 0.3), rgba(59, 130, 246, 0.3)); border: 1px solid rgba(139, 92, 246, 0.45); color: #d8b4fe; border-radius: var(--radius-sm); }
+.nav-links { display: flex; align-items: center; gap: 0.35rem; list-style: none; }
+.nav-link { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); text-decoration: none; padding: 0.45rem 0.75rem; border-radius: var(--radius-sm); transition: var(--transition-smooth); }
+.nav-link:hover { color: #ffffff; background: rgba(255, 255, 255, 0.07); }
+.nav-link.citation-btn { color: #d8b4fe; border: 1px solid rgba(139, 92, 246, 0.4); background: rgba(121, 40, 202, 0.15); margin-left: 0.4rem; }
+.nav-link.citation-btn:hover { background: rgba(121, 40, 202, 0.32); border-color: rgba(168, 85, 247, 0.7); color: #ffffff; box-shadow: 0 0 16px -2px var(--glow-purple); }
+.main-content { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 2.75rem 1.5rem 5rem; flex: 1; }
+.hero-section { padding: 3rem 2.25rem; background: linear-gradient(145deg, rgba(13, 21, 39, 0.95), rgba(19, 29, 54, 0.8)); border: 1px solid var(--card-border); border-radius: var(--radius-lg); box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.65), 0 0 40px -8px var(--glow-purple); margin-bottom: 3.5rem; }
+.hero-top { display: grid; grid-template-columns: auto 1fr; gap: 2.25rem; align-items: center; padding-bottom: 2rem; border-bottom: 1px solid rgba(139, 92, 246, 0.18); margin-bottom: 2.25rem; }
+.avatar-wrapper { position: relative; width: 160px; height: 160px; flex-shrink: 0; }
+.avatar-halo { position: absolute; inset: -4px; border-radius: 50%; background: var(--accent-gradient); filter: blur(7px); opacity: 0.75; animation: pulseGlow 4s infinite alternate ease-in-out; }
+@keyframes pulseGlow { 0% { opacity: 0.55; transform: scale(0.98); }
+100% { opacity: 0.9; transform: scale(1.02); }
+}
+.avatar-circle { position: relative; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #182444 0%, #0d1527 100%); border: 2px solid rgba(255, 255, 255, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-dim); box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.7); }
+.profile-photo { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 38%; border: 2px solid rgba(255, 255, 255, 0.25); position: relative; }
+.avatar-caption { font-size: 0.68rem; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+.hero-heading-group { display: flex; flex-direction: column; gap: 0.65rem; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); }
+.hero-eyebrow::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan); }
+.hero-title { font-size: 2.45rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: #ffffff; }
+.meta-badges { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.25rem; }
+.meta-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border-radius: var(--radius-full); font-size: 0.82rem; font-weight: 600; background: var(--bg-chip); border: 1px solid rgba(139, 92, 246, 0.3); color: #e9d5ff; }
+.meta-badge-blue { background: rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.35); color: #bfdbfe; }
+.about-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.about-card { background: rgba(10, 14, 26, 0.65); border: 1px solid rgba(139, 92, 246, 0.16); border-radius: var(--radius-md); padding: 1.25rem 1.4rem; transition: var(--transition-smooth); position: relative; }
+.about-card:hover { border-color: rgba(168, 85, 247, 0.45); background: rgba(10, 14, 26, 0.85); transform: translateY(-2px); }
+.about-card.full-width { grid-column: 1 / -1; }
+.about-card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; color: var(--accent-cyan); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.45rem; }
+.about-card p { font-size: 0.95rem; color: #cbd5e1; line-height: 1.65; }
+.section-header-block { margin-bottom: 1.85rem; }
+.section-header-block h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; display: flex; align-items: center; gap: 0.6rem; }
+.section-header-block p { color: var(--text-muted); font-size: 0.96rem; margin-top: 0.3rem; }
+.outcomes-container { display: flex; flex-direction: column; gap: 1.35rem; margin-bottom: 3.5rem; }
+.outcome-card { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.65rem 1.85rem; transition: var(--transition-smooth); position: relative; overflow: hidden; }
+.outcome-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent-gradient); opacity: 0.8; }
+.outcome-card:hover { border-color: var(--card-border-hover); transform: translateY(-2px); box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 25px -4px var(--glow-purple); }
+.outcome-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #c084fc; margin-bottom: 0.5rem; display: inline-block; }
+.outcome-card h3 { font-size: 1.15rem; font-weight: 700; color: #f8fafc; line-height: 1.45; margin-bottom: 1.15rem; }
+.evidence-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(121, 40, 202, 0.1); border: 1px dashed rgba(168, 85, 247, 0.45); color: #cbd5e1; font-size: 0.85rem; font-weight: 500; padding: 0.55rem 1.05rem; border-radius: var(--radius-sm); }
+.evidence-indicator { width: 8px; height: 8px; border-radius: 50%; background-color: #a855f7; box-shadow: 0 0 8px #a855f7; animation: pulseDot 2.2s infinite ease-in-out; }
+@keyframes pulseDot { 0%, 100% { opacity: 0.4; transform: scale(0.9); }
+50% { opacity: 1; transform: scale(1.2); }
+}
+.citations-section { background: linear-gradient(155deg, #0d1527 0%, #15102a 100%); border: 1px solid rgba(139, 92, 246, 0.35); border-radius: var(--radius-lg); padding: 2.25rem 2rem; margin-bottom: 3.5rem; box-shadow: 0 16px 40px -15px rgba(0, 0, 0, 0.6); }
+.citations-section h2 { font-size: 1.5rem; font-weight: 800; color: #ffffff; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.6rem; }
+.citations-section p.subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; max-width: 820px; }
+.citation-box { background: rgba(10, 14, 26, 0.78); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 1.5rem 1.75rem; }
+.citation-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.09); margin-bottom: 1.35rem; }
+.citation-meta-item span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-cyan); font-weight: 700; display: block; }
+.citation-meta-item strong { font-size: 0.95rem; color: #f8fafc; margin-top: 0.2rem; display: block; }
+.citation-field { margin-bottom: 1.25rem; }
+.citation-field-title { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.05em; color: #e2e8f0; font-weight: 700; margin-bottom: 0.35rem; display: block; }
+.citation-field p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.65; }
+.transcript-wrapper { margin-top: 1.5rem; }
+.transcript-box { background: #070a14; border: 1px solid rgba(139, 92, 246, 0.25); border-radius: var(--radius-sm); padding: 1.25rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; line-height: 1.65; max-height: 380px; overflow-y: auto; white-space: pre-wrap; }
+.site-footer { border-top: 1px solid rgba(255, 255, 255, 0.07); background-color: #070a14; padding: 2.25rem 1.5rem; text-align: center; font-size: 0.85rem; color: var(--text-dim); }
+.site-footer span { color: var(--text-muted); }
+@media (max-width: 860px) { .hero-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+.hero-heading-group { align-items: center; }
+.meta-badges { justify-content: center; }
+.about-cards-grid { grid-template-columns: 1fr; }
+.nav-links { gap: 0.2rem; overflow-x: auto; max-width: 65%; }
+.nav-link { font-size: 0.78rem; padding: 0.35rem 0.5rem; white-space: nowrap; }
+}
+@media (max-width: 640px) { .site-header { height: auto; padding: 0.75rem 0; }
+.nav-container { flex-direction: column; gap: 0.65rem; }
+.nav-links { max-width: 100%; justify-content: center; flex-wrap: wrap; }
+.hero-section { padding: 2rem 1.25rem; }
+.hero-title { font-size: 1.85rem; }
+.outcome-card { padding: 1.35rem 1.25rem; }
+.outcome-card h3 { font-size: 1.05rem; }
+}
+.outcome-content { color: #cbd5e1; font-size: 0.96rem; line-height: 1.8; }
+.outcome-content p + p { margin-top: 1.15rem; }
+.ethics-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+.ethics-case { min-width: 0; padding: 1.35rem; border: 1px solid var(--card-border); border-radius: var(--radius-md); background: rgba(10, 14, 26, 0.55); overflow-wrap: anywhere; }
+.ethics-reflection { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); }
+@media (max-width: 760px) { .ethics-cases { grid-template-columns: 1fr; }
+.ethics-case { padding: 1.1rem; }
+}
+.worked-example { background: rgba(139, 92, 246, 0.08); border-left: 3px solid var(--accent-purple); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1.15rem 1.25rem; margin: 1.35rem 0; }
+.worked-example .calculation { font-family: 'JetBrains Mono', monospace; font-size: 0.87rem; color: #e9d5ff; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--card-border); border-radius: var(--radius-sm); }
+.evidence-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+.evidence-table caption { padding: 0.8rem 1rem; color: #d8b4fe; font-weight: 600; text-align: left; }
+.evidence-table th, .evidence-table td { padding: 0.8rem 1rem; border-top: 1px solid var(--card-border); vertical-align: top; }
+.evidence-table thead th { background: rgba(139, 92, 246, 0.1); color: var(--text-main); }
+.evidence-table tbody th { color: #e2e8f0; }
+.nav-container { gap: 1rem; }
+.brand-logo { flex-shrink: 0; }
+.nav-link { white-space: nowrap; padding-left: 0.5rem; padding-right: 0.5rem; }
+.nav-links { gap: 0.1rem; }
+.nav-link:focus-visible, .table-scroll:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 4px; }
+@media (min-width: 641px) and (max-width: 980px) { .site-header { height: auto; min-height: var(--header-height); padding: 0.75rem 0; }
+.nav-container { flex-direction: column; gap: 0.65rem; }
+.nav-links { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 640px) { html { scroll-padding-top: 10rem; }
+.nav-container nav { width: 100%; }
+.nav-links { max-width: 100%; overflow: visible; }
+.nav-link { display: inline-block; font-size: 0.76rem; }
+.worked-example { padding: 1rem; }
+.evidence-table { min-width: 28rem; }
+}
+.skip-link { position: fixed; top: -5rem; left: 1rem; z-index: 200; background: #fff; color: #0a0e1a; padding: .75rem 1rem; border-radius: 8px; }
+.skip-link:focus { top: .5rem; }
+.demo-panel { margin: 1.5rem 0; padding: 1.25rem; border: 1px solid rgba(139,92,246,.4); background: rgba(10,14,26,.7); border-radius: 14px; }
+.demo-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; }
+.demo-panel label { display: flex; flex-direction: column; gap: .45rem; font-size: .85rem; color: #e2e8f0; }
+.demo-panel input, .demo-panel select, .demo-panel button { font: inherit; min-height: 44px; border-radius: 8px; }
+.demo-panel input[type=number], .demo-panel select { background: #131d36; color: #fff; border: 1px solid #64748b; padding: .55rem .7rem; max-width: 100%; }
+.demo-panel input[type=number] { width: 9rem; }
+.demo-panel input[type=range] { width: min(100%, 25rem); accent-color: #c084fc; }
+.demo-panel button { background: #6d28d9; border: 1px solid #a78bfa; color: #fff; padding: .6rem 1rem; cursor: pointer; font-weight: 600; }
+.demo-panel button:hover { background: #5b21b6; }
+.demo-panel .secondary-button { background: transparent; }
+.demo-result { margin-top: 1rem; color: #dbeafe; overflow-wrap: anywhere; line-height: 1.7; }
+.outcome-content strong { color: #f1eaff; font-weight: 650; }
+.demo-panel :focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; }
+.nav-link { font-size: .79rem; }
+.nav-container { padding-left: 1rem; padding-right: 1rem; }
+.outcome-content p { overflow-wrap: break-word; }
+.outcome-content .table-scroll { max-width: 100%; }
+.evidence-table { line-height: 1.6; }
+@media(max-width:640px) { .demo-controls { align-items: stretch; }
+.demo-controls > * { flex: 1 1 100%; }
+.demo-panel { padding: 1rem; }
+.nav-link { font-size: .73rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; }
+*, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.researched-outcomes .study-block { margin: 1.5rem 0; }
+.researched-outcomes h4 { color: #e9d5ff; font-size: 1.08rem; line-height: 1.5; margin-bottom: .85rem; }
+.researched-outcomes .study-source { font-size: .85rem; line-height: 1.65; color: #aab8cd; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid rgba(139,92,246,.22); }
+.researched-outcomes a { color: #a5d8ff; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.researched-outcomes a:hover { color: #e9d5ff; }
+.researched-outcomes a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; }
+.researched-outcomes .ethics-cases { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: start; }
+.researched-outcomes .ethics-case { margin: 0; min-width: 0; padding: 1.25rem; border: 1px solid rgba(139,92,246,.3); border-radius: 14px; background: rgba(10,14,26,.55); }
+.researched-outcomes p + p { margin-top: 1rem; }
+@media (max-width:760px) { .researched-outcomes .ethics-cases { grid-template-columns: 1fr; } }
+
+
+/* Separate the explanation from its supporting evidence. */
+.outcome-answer { margin: 1.5rem 0 2rem; padding: 1.35rem; background: rgba(59,130,246,.055); border: 1px solid rgba(56,189,248,.23); border-radius: 14px; }
+.researched-outcomes .outcome-answer > h4 { color: #7dd3fc; font-size: 1.05rem; }
+.outcome-evidence { padding-top: 1.5rem; border-top: 1px solid var(--card-border); }
+.researched-outcomes .evidence-heading { font-size: 1.12rem; color: #f1eaff; margin-bottom: 1.25rem; }
+.reference-list { padding-left: 1.5rem; }
+.reference-list > li { padding: 1rem 0 1.25rem .35rem; }
+.reference-list > li + li { border-top: 1px solid var(--card-border); }
+.reference-list p { color: #cbd5e1; line-height: 1.8; overflow-wrap: anywhere; }
+.reference-list .reference-use { font-size: .88rem; color: #aab8cd; margin-top: .55rem; }
+.source-group { margin-bottom: 1.5rem; }
+.source-group h2 { font-size: 1.35rem; margin-bottom: .85rem; color: #e9d5ff; }
+.source-group h3 { font-size: 1rem; margin: 1.25rem 0 .6rem; }
+.source-intro { margin-bottom: 2rem; }
+.source-intro h1 { font-size: clamp(1.8rem,5vw,2.45rem); margin-bottom: .75rem; }
+.source-intro p { color: #cbd5e1; margin-top: .75rem; }
+.sources-main a { color: #a5d8ff; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.sources-main a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; }
+.source-jump { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1.25rem 0; }
+.source-jump a { padding: .45rem .8rem; border: 1px solid var(--card-border); border-radius: 8px; }
+.course-materials summary { cursor: pointer; color: #e9d5ff; font-weight: 650; padding: .5rem 0; }
+.course-materials ul { padding-left: 1.35rem; color: #cbd5e1; }
+.course-materials li { margin: .65rem 0; overflow-wrap: anywhere; }
+.course-materials p { color: #cbd5e1; margin: .8rem 0; }
+.site-header { height: auto; min-height: var(--header-height); padding: .65rem 0; }
+.nav-container nav { min-width: 0; }
+.nav-links { flex-wrap: wrap; justify-content: flex-end; }
+@media(max-width:980px) { .nav-links { justify-content: center; } }
+@media(max-width:640px) { .outcome-answer { padding: 1rem; } .source-group { padding: 1.25rem; } }
+
+</style>
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to portfolio content</a>
+<a class="skip-link" href="#main">Skip to portfolio content</a>
 
   <header class="site-header">
     <div class="nav-container">
-
       <a href="#" class="brand-logo" aria-label="CS 180 Home">
         <span>CS 180</span>
         <span class="brand-badge">Portfolio</span>
@@ -756,165 +213,80 @@
           <li><a href="#lo3" class="nav-link">Search</a></li>
           <li><a href="#lo4" class="nav-link">Learning Paradigms</a></li>
           <li><a href="#lo5" class="nav-link">Generative AI</a></li>
-          <li>
-            <a href="#citations" class="nav-link citation-btn">
-              AI Citations
-            </a>
-          </li>
+          <li><a href="sources.html" class="nav-link">Sources</a></li>
+          <li><a href="#citations" class="nav-link citation-btn">AI Citations</a></li>
         </ul>
       </nav>
-
     </div>
   </header>
 
   <main id="main" class="main-content">
 
-    <!-- ABOUT ME -->
-
-    <section id="about"
-             class="hero-section"
-             aria-labelledby="about-heading">
-
+    <!-- About Me Section -->
+    <section id="about" class="hero-section" aria-labelledby="about-heading">
       <div class="hero-top">
-
+        
+        <!-- Profile photo -->
         <div class="avatar-wrapper">
           <div class="avatar-halo"></div>
-          <img
-            class="profile-photo"
-            src="profile.jpeg"
-            alt="Nishchal Gurram"
-            width="160"
-            height="160"
-            fetchpriority="high"
-          >
+          <img class="profile-photo" src="profile.jpeg" alt="Nishchal Gurram" width="160" height="160" fetchpriority="high">
         </div>
 
+        <!-- Name & Header Info -->
         <div class="hero-heading-group">
-
-          <div class="hero-eyebrow">
-            CS 180 &bull; Fall 2026 Portfolio
-          </div>
-
-          <h1 id="about-heading" class="hero-title">
-            Nishchal Gurram
-          </h1>
-
+          <div class="hero-eyebrow">CS 180 &bull; Fall 2026 Portfolio</div>
+          <h1 id="about-heading" class="hero-title">Nishchal Gurram</h1>
           <div class="meta-badges">
-
             <span class="meta-badge">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-              </svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
               Major: Artificial Intelligence / Machine Learning
             </span>
-
             <span class="meta-badge meta-badge-blue">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
               Course: CS 180
             </span>
-
           </div>
         </div>
+
       </div>
 
+      <!-- Checklist Detail Cards -->
       <div class="about-cards-grid">
-
+        
+        <!-- Why taking this course -->
         <div class="about-card">
-          <span class="about-card-label">
-            Why I'm Taking This Course
-          </span>
-          <p>
-            I'm taking CS 180 because I want to learn the foundations of
-            artificial intelligence and machine learning, and my vision
-            for the future is to build my own AI business surrounding one
-            of my interests. Understanding the foundational principles at
-            the beginning of college is critical to turning those dreams
-            into reality.
-          </p>
+          <span class="about-card-label">Why I'm Taking This Course</span>
+          <p>I'm taking CS 180 because I want to learn the foundations of artificial intelligence and machine learning, and my vision for the future is to build my own AI business surrounding one of my interests. Understanding the foundational principles at the beginning of college is critical to turning those dreams into reality.</p>
         </div>
 
+        <!-- What hoping to get out of it -->
         <div class="about-card">
-          <span class="about-card-label">
-            What I Hope To Get Out Of It
-          </span>
-          <p>
-            I hope to build a proper foundation that will be a backbone
-            for the rest of my AI coursework throughout the years and
-            aid my future AI projects.
-          </p>
+          <span class="about-card-label">What I Hope To Get Out Of It</span>
+          <p>I hope to build a proper foundation that will be a backbone for the rest of my AI coursework throughout the years and aid my future AI projects.</p>
         </div>
 
+        <!-- Real moment with AI -->
         <div class="about-card">
-          <span class="about-card-label">
-            A Real Moment Where AI/ML Appeared
-          </span>
-          <p>
-            Over the summer, I had an AI internship where I spent
-            significant time interacting with and testing conversational
-            models to understand how they processed prompts. I could see
-            how the model processed my prompt and how different prompting
-            strategies influenced the output.
-          </p>
+          <span class="about-card-label">A Real Moment Where AI/ML Appeared</span>
+          <p>Over the summer, I had an AI internship where I spent significant time interacting with and testing conversational models to understand how they processed prompts. I could see how the model processed my prompt and how different prompting strategies influenced the output.</p>
         </div>
 
+        <!-- Honest concern / skepticism -->
         <div class="about-card">
-          <span class="about-card-label">
-            Honest Concern &amp; Skepticism
-          </span>
-          <p>
-            My biggest concern is accuracy and hallucination, as many AI
-            models tend to generate answers with confidence regardless of
-            whether the information is factually true. This can affect
-            people who completely rely on AI and impact other aspects
-            indirectly. Today, many people usually trust AI blindly
-            without double-checking, and that is a big issue in today's
-            society.
-          </p>
+          <span class="about-card-label">Honest Concern &amp; Skepticism</span>
+          <p>My biggest concern is accuracy and hallucination, as many AI models tend to generate answers with confidence regardless of whether the information is factually true. This can affect people who completely rely on AI and impact other aspects indirectly. Today, many people usually trust AI blindly without double-checking, and that is a big issue in today's society.</p>
         </div>
 
+        <!-- Course Objective Curiosity -->
         <div class="about-card">
-          <span class="about-card-label">
-            Target Course Objective (LO 3)
-          </span>
-          <p>
-            I am most curious about objective 3 (Describe how core AI
-            techniques such as search and adversarial reasoning are used
-            to model intelligent behavior) because understanding search
-            algorithms and reasoning is essential when designing chatbots.
-            This perfectly aligns with my goal of building AI tools in
-            the future.
-          </p>
+          <span class="about-card-label">Target Course Objective (LO 3)</span>
+          <p>I am most curious about objective 3 (Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior) because understanding search algorithms and reasoning is essential when designing chatbots. This perfectly aligns with my goal of building AI tools in the future.</p>
         </div>
 
+        <!-- Outside of class detail -->
         <div class="about-card">
-          <span class="about-card-label">
-            Outside The Classroom
-          </span>
-          <p>
-            Outside of school, I love going to the gym. Specifically, I do
-            a lot of strength lifting and end my workouts with some running
-            to have a balanced workout. This helps keep my mind calm and
-            less stressed.
-          </p>
+          <span class="about-card-label">Outside The Classroom</span>
+          <p>Outside of school, I love going to the gym. Specifically, I do a lot of strength lifting and end my workouts with some running to have a balanced workout. This helps keep my mind calm and less stressed.</p>
         </div>
 
       </div>
@@ -922,643 +294,228 @@
 
     <div class="section-header-block">
       <h2>Course Learning Outcomes</h2>
-      <p>
-        Five course outcomes, applied to situations beyond the classroom.
-      </p>
+      <p>Five course outcomes, applied to situations beyond the classroom.</p>
     </div>
 
-    <section
-      class="outcomes-container researched-outcomes"
-      aria-label="Course Learning Outcomes"
-    >
-
-      <!-- HISTORY -->
-
-      <article id="lo1" class="outcome-card">
-        <span class="outcome-tag">History</span>
-
-        <h3>
-          Explain key moments in the historical development of AI and ML
-          and relate them to modern AI systems.
-        </h3>
-
-        <div class="outcome-content">
-
-          <section class="study-block" aria-labelledby="history-dendral">
-            <h4 id="history-dendral">
-              1969: DENDRAL and expert knowledge
-            </h4>
-
-            <p>
-              The DENDRAL paper by Buchanan, Sutherland, and Feigenbaum
-              describes a program that proposed molecular structures from
-              a compound's mass spectrum and chemical formula. It used
-              chemistry knowledge to reject impossible explanations and
-              narrow the search. It wasn't a chatbot or a system that
-              understood every science problem. It was good at a specific
-              task because useful knowledge was built into it.
-            </p>
-
-            <p>
-              This connects the symbolic AI from Week 1 to the expert-system
-              approach that became important later. Instead of searching
-              every possibility equally, domain knowledge helps decide what
-              is worth checking. The tradeoff is that knowledge has to be
-              supplied and maintained. For a modern lab assistant, I'd keep
-              rules that reject chemically impossible results even if a
-              learned model suggests the candidates. A fluent explanation
-              wouldn't be enough to make a structure valid.
-            </p>
-
-            <p class="study-source">
-              Buchanan, Sutherland &amp; Feigenbaum (1969).
-              <a href="https://digirepo.nlm.nih.gov/ext/document/101584906X920/PDF/101584906X920.pdf">
-                Heuristic DENDRAL: A Program for Generating Explanatory
-                Hypotheses in Organic Chemistry
-              </a>.
-            </p>
-          </section>
-
-          <section class="study-block" aria-labelledby="history-lenet">
-            <h4 id="history-lenet">
-              1998: LeNet-5 and learning from images
-            </h4>
-
-            <p>
-              LeCun and his coauthors' 1998 paper explored document recognition
-              with convolutional neural networks, including LeNet-5.
-              Rather than writing a separate rule for every handwriting style,
-              the network learned useful visual patterns from examples.
-              The paper also described a deployed bank-check reader.
-              Neural networks had practical uses well before the recent
-              chatbot boom.
-            </p>
-
-            <p>
-              This gives more background to the deep-learning shift we covered
-              with AlexNet in 2012. Learning visual features was already useful;
-              later progress expanded what could be trained with more data
-              and computing power. A current application I'd connect this to
-              is reading handwritten workout logs. The image recognizer could
-              extract digits, while ordinary code checks the totals. A model
-              trained on clean digits might struggle with a blurry phone photo,
-              so training performance alone wouldn't settle whether it works
-              in that setting.
-            </p>
-
-            <p class="study-source">
-              LeCun, Bottou, Bengio &amp; Haffner (1998).
-              <a href="https://bottou.org/papers/lecun-98h">
-                Gradient-Based Learning Applied to Document Recognition
-              </a>.
-              <em>Proceedings of the IEEE</em>.
-            </p>
-          </section>
-
-          <p>
-            These moments make the history feel less like a list of inventions.
-            DENDRAL puts knowledge into rules; LeNet learns patterns through
-            training. Week 2's task-versus-mechanism distinction still matters:
-            recognizing a number, checking it, and generating a written recap
-            are different jobs. A modern system can combine approaches instead
-            of expecting one model to handle everything.
-          </p>
-
-        </div>
-      </article>
-
-      <!-- ETHICS -->
-
-      <article id="lo2" class="outcome-card">
-        <span class="outcome-tag">Ethics</span>
-
-        <h3>
-          Identify and discuss ethical issues associated with AI and ML
-          and their societal implications.
-        </h3>
-
-        <div class="outcome-content">
-
-          <div class="ethics-cases">
-
-            <section
-              class="ethics-case study-block"
-              aria-labelledby="ethics-health"
-            >
-              <h4 id="ethics-health">
-                Health care: the wrong proxy
-              </h4>
-
-              <p>
-                Obermeyer and his coauthors studied a health-care algorithm
-                in 2019 and found that Black patients were sicker than White
-                patients assigned the same risk score. The algorithm predicted
-                spending as a stand-in for medical need. Because spending also
-                reflected unequal access to care, being good at predicting
-                costs did not make it fair at identifying who needed help.
-              </p>
-
-              <p>
-                This is <strong>algorithmic bias</strong> connected to a
-                <strong>proxy variable</strong>. Removing race from an input
-                list wouldn't automatically fix a target that already reflects
-                inequality. My takeaway is to ask what the model is actually
-                optimizing before trusting its accuracy score. For a college
-                support program, I'd also question using past tutoring
-                attendance as a proxy for need: students with less free time
-                could look like they need less help. That's an application
-                of the study's idea, not a finding about Drexel.
-              </p>
-
-              <p class="study-source">
-                Obermeyer et al. (2019).
-                <a href="https://doi.org/10.1126/science.aax2342">
-                  Dissecting Racial Bias in an Algorithm Used to Manage
-                  the Health of Populations
-                </a>.
-                <em>Science</em>.
-              </p>
-            </section>
-
-            <section
-              class="ethics-case study-block"
-              aria-labelledby="ethics-faces"
-            >
-              <h4 id="ethics-faces">
-                Gender Shades: accuracy for whom?
-              </h4>
-
-              <p>
-                Buolamwini and Gebru's 2018 Gender Shades study evaluated three
-                commercial gender-classification systems. Darker-skinned females
-                had error rates as high as 34.7%, while the maximum for
-                lighter-skinned males was 0.8%. Those are subgroup results for
-                the systems tested then, not error rates for every facial-analysis
-                tool today. The study classified gender labels from images;
-                it was not testing identity matching.
-              </p>
-
-              <p>
-                This connects <strong>fairness</strong> to
-                <strong>representation</strong> and
-                <strong>intersectional bias</strong>. A single overall accuracy
-                number can hide who gets the worst experience. If a campus
-                service proposed using face-based classification, I'd ask why
-                that classification is necessary, check subgroup errors, and
-                offer a way to use the service without it. Better accuracy
-                wouldn't settle the separate issues of consent, privacy, or
-                whether inferring that attribute is appropriate.
-              </p>
-
-              <p class="study-source">
-                Buolamwini &amp; Gebru (2018).
-                <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">
-                  Gender Shades: Intersectional Accuracy Disparities
-                  in Commercial Gender Classification
-                </a>.
-                <em>FAT / PMLR 81</em>.
-              </p>
-            </section>
-
-          </div>
-
-          <div class="ethics-reflection">
-
-            <p>
-              <strong>Calibrated trust</strong> means matching trust to the
-              evidence and the stakes. A person denied support needs an
-              explanation, a way to correct information, and someone who can
-              actually change the decision. A human clicking “approve” without
-              questioning the model doesn't provide much oversight. These
-              studies extend the screening and trust issues from class by
-              showing two different places bias can enter: the prediction
-              target and uneven performance across groups.
-            </p>
-
-            <p>
-              <strong>Dual-use</strong> adds another concern. A camera introduced
-              for convenient access could also enable tracking. That is a
-              separate potential use I'd evaluate, not something these two
-              studies proved happened. Whoever deploys the tool is still
-              responsible for its purpose, data use, monitoring, and appeals.
-            </p>
-
-          </div>
-
-        </div>
-      </article>
-
-      <!-- SEARCH -->
-
-      <article id="lo3" class="outcome-card">
-        <span class="outcome-tag">Search</span>
-
-        <h3>
-          Describe how core AI techniques such as search and adversarial
-          reasoning are used to model intelligent behavior.
-        </h3>
-
-        <div class="outcome-content">
-
-          <section class="study-block" aria-labelledby="search-rover">
-            <h4 id="search-rover">
-              Rover navigation: search with expensive safety checks
-            </h4>
-
-            <p>
-              Abcouwer and his coauthors' 2020 rover-navigation study looked
-              at a bottleneck in Enhanced AutoNav: checking candidate routes
-              for safe clearance takes computing time. They tested heuristics
-              that rank promising paths before the detailed checks. In physics
-              simulations, the approach could reduce safety-check calls and
-              planning time while maintaining or improving successful traverses.
-              The existing safety checks stayed in place; the study wasn't
-              simply letting a model guess what was safe.
-            </p>
-
-            <p>
-              I can describe a simplified rover problem using Week 4's terms:
-              the <strong>state</strong> includes position and orientation,
-              <strong>actions</strong> are possible movements, the
-              <strong>transition model</strong> predicts the next state, and
-              the <strong>goal test</strong> checks arrival. A
-              <strong>path cost</strong> could measure distance, time, or
-              energy. Choosing fewer moves wouldn't necessarily minimize
-              energy on rough terrain.
-            </p>
-
-            <p class="study-source">
-              Abcouwer et al. (2020, preprint).
-              <a href="https://arxiv.org/abs/2011.06022">
-                Machine Learning Based Path Planning for Improved Rover Navigation
-              </a>.
-            </p>
-          </section>
-
-          <p>
-            For my simplified model, <strong>BFS</strong> would minimize actions
-            only if each move had equal cost. <strong>DFS</strong> could reach
-            a goal without finding the cheapest route. <strong>A*</strong>
-            uses f(n) = g(n) + h(n). If cost is travel distance, straight-line
-            distance is a reasonable lower bound because obstacles can force
-            a longer route. The course's admissibility condition matters for
-            optimality. A learned ranking estimate isn't automatically
-            admissible, and I'm not claiming the rover study implemented
-            this particular A* model.
-          </p>
-
-          <section class="study-block" aria-labelledby="search-armor">
-            <h4 id="search-armor">
-              Airport security: planning against a response
-            </h4>
-
-            <p>
-              Pita and his coauthors' 2008 ARMOR paper describes a deployed
-              system for scheduling checkpoints and canine patrols at
-              Los Angeles International Airport. Predictable coverage could
-              be exploited by an adversary. ARMOR used a
-              <strong>Bayesian Stackelberg game</strong> to choose weighted
-              randomized schedules while accounting for different possible
-              adversary types. Officers could also add practical constraints.
-            </p>
-
-            <p>
-              This takes Week 5's <strong>adversarial reasoning</strong> beyond
-              a board game. The defender's choice changes what an opponent
-              might do next. Randomizing doesn't mean treating every option
-              equally; risks and resources still matter. ARMOR is not just
-              minimax with a different name: it models a leader committing
-              to a strategy and an opponent responding, including uncertainty
-              about that opponent.
-            </p>
-
-            <p class="study-source">
-              Pita et al. (2008).
-              <a href="https://cdn.aaai.org/AAAI/2008/AAAI08-331.pdf">
-                ARMOR Security for Los Angeles International Airport
-              </a>.
-              <em>AAAI</em>.
-            </p>
-          </section>
-
-          <p>
-            To connect that idea back to <strong>minimax</strong>, suppose an
-            illustrative security plan has possible outcomes worth 8 or 3,
-            while another has outcomes worth 5 or 4. A worst-case decision
-            chooses the second plan because
-            max(min(8, 3), min(5, 4)) = 4. Those are explanation numbers,
-            not ARMOR results. <strong>Alpha-beta pruning</strong> can skip
-            branches that can't change a minimax choice, but it doesn't fix
-            unrealistic payoffs or turn uncertain human behavior into a known
-            game tree. The rover example searches around physical obstacles;
-            the airport example must also anticipate another decision-maker.
-          </p>
-
-        </div>
-      </article>
-
-      <!-- LEARNING PARADIGMS -->
-
-      <article id="lo4" class="outcome-card">
-        <span class="outcome-tag">Learning Paradigms</span>
-
-        <h3>
-          Explain fundamental machine learning approaches and distinguish
-          between major learning paradigms.
-        </h3>
-
-        <div class="outcome-content">
-
-          <section class="study-block" aria-labelledby="learning-kepler">
-            <h4 id="learning-kepler">
-              Kepler signals: learning from labeled examples
-            </h4>
-
-            <p>
-              Shallue and Vanderburg's paper, first posted in 2017, trained a
-              convolutional neural network to distinguish likely planet-transit
-              signals from false positives in Kepler data. The researchers used
-              it to identify candidates and statistically validated two new
-              planets, including Kepler-90i. A model score helped direct the
-              investigation; it wasn't the entire confirmation process.
-            </p>
-
-            <p>
-              This is <strong>supervised learning</strong>: the training examples
-              have target labels. The input is a representation of changes in
-              a star's brightness, and the classification concerns whether a
-              signal is planet-like. It connects to Week 8's distinction between
-              <strong>classification</strong> and <strong>regression</strong>.
-              Predicting a category is different from predicting a numerical
-              quantity such as a duration. A neural network learns weights
-              through training; a decision tree instead learns splits that
-              divide examples into leaves.
-            </p>
-
-            <p class="study-source">
-              Shallue &amp; Vanderburg
-              (2017 preprint; 2018 journal article).
-              <a href="https://arxiv.org/abs/1712.05044">
-                Identifying Exoplanets with Deep Learning
-              </a>.
-              <em>The Astronomical Journal</em>.
-            </p>
-          </section>
-
-          <p>
-            I'd judge <strong>generalization</strong> on separate signals,
-            rather than treating training performance as proof it found planets.
-            <strong>Overfitting</strong> would mean learning details that don't
-            carry over. Class imbalance also matters: a model that usually
-            says “not a planet” could look accurate while missing the rare
-            signals researchers actually want.
-          </p>
-
-          <p>
-            <strong>Unsupervised learning</strong> would ask a different question
-            about this setting. As a proposed comparison, I could group signals
-            by features such as dip depth and duration without supplying planet
-            labels. <strong>K-means</strong> would assign observations to nearby
-            centroids and update those centroids. Feature scaling matters
-            because hours and relative brightness use different units;
-            initialization can also change the result.
-            <strong>Agglomerative clustering</strong> would build a hierarchy
-            by merging clusters. Either way, a cluster is a similarity group,
-            not a confirmed planet category. This is my comparison of methods,
-            not an experiment reported in the Kepler paper.
-          </p>
-
-          <section class="study-block" aria-labelledby="learning-alphadev">
-            <h4 id="learning-alphadev">
-              AlphaDev: learning through rewards
-            </h4>
-
-            <p>
-              Mankowitz and his coauthors' 2023 AlphaDev study used
-              <strong>deep reinforcement learning</strong> to discover improved
-              small sorting routines. The agent built programs by selecting
-              assembly instructions. Rewards reflected correctness and efficiency,
-              and some discovered routines were incorporated into LLVM's C++
-              sorting library. The result concerned particular low-level routines,
-              not a claim that every sorting problem suddenly became faster
-              by the same amount.
-            </p>
-
-            <p>
-              Here the <strong>state</strong> includes the partial program and
-              its execution information, an <strong>action</strong> adds an
-              instruction, and a <strong>policy</strong> guides choices.
-              That matches Week 6's state–action–reward framework.
-              <strong>Exploration</strong> tries alternatives;
-              <strong>exploitation</strong> follows promising choices.
-              Reward design matters: a fast program that sorts incorrectly
-              shouldn't count as a good solution. Deep reinforcement learning
-              also isn't the same implementation as our small Q-table exercise.
-            </p>
-
-            <p class="study-source">
-              Mankowitz et al. (2023).
-              <a href="https://www.nature.com/articles/s41586-023-06004-9">
-                Faster Sorting Algorithms Discovered Using
-                Deep Reinforcement Learning
-              </a>.
-              <em>Nature</em>.
-            </p>
-          </section>
-
-          <p>
-            The feedback separates the paradigms: supervised learning uses
-            targets, unsupervised learning uses structure without target labels,
-            and reinforcement learning uses rewards for actions. Checking
-            AlphaDev's output against a sorted answer doesn't make the whole
-            process ordinary supervised classification; the agent is choosing
-            a sequence of instructions whose consequences affect its return.
-          </p>
-
-        </div>
-      </article>
-
-      <!-- GENERATIVE AI -->
-
-      <article id="lo5" class="outcome-card">
-        <span class="outcome-tag">Generative AI</span>
-
-        <h3>
-          Describe how generative AI and large language models operate
-          at a conceptual level and evaluate their appropriate use.
-        </h3>
-
-        <div class="outcome-content">
-
-          <p>
-            A large language model works with <strong>tokens</strong>, numerical
-            representations, and learned relationships in context. A transformer
-            uses attention to relate parts of that context, then predicts
-            possible next tokens to build an answer. Sampling can produce
-            different wording from the same prompt. That
-            <strong>non-determinism</strong> is different from a
-            <strong>hallucination</strong>, where the answer includes false or
-            unsupported content. Fluent wording by itself doesn't establish
-            correctness.
-          </p>
-
-          <section class="study-block" aria-labelledby="generative-rag">
-            <h4 id="generative-rag">
-              RAG: giving generation something to check against
-            </h4>
-
-            <p>
-              Lewis and his coauthors' 2020 study combined a pretrained generator
-              with a retriever that searched an indexed collection of Wikipedia
-              passages. Their <strong>retrieval-augmented generation (RAG)</strong>
-              models improved results on knowledge-intensive tasks and produced
-              more factual language than the parametric-only baseline they
-              compared against. That is a result for the models and tasks studied,
-              not a guarantee that retrieval removes every hallucination.
-            </p>
-
-            <p>
-              I'd apply this to a college club's question-answering assistant.
-              It could retrieve an approved event document before answering a
-              question about the room or fee. <strong>Embeddings</strong> could
-              help locate relevant passages, which then become part of the
-              generator's context. An outdated document could still support an
-              outdated answer, so I'd check the document date and whether the
-              answer actually follows from it. Retrieval supplies information
-              at answer time; <strong>fine-tuning</strong> changes model weights
-              through training. The original study also trained its combined
-              models, so those techniques aren't mutually exclusive.
-            </p>
-
-            <p class="study-source">
-              Lewis et al. (2020).
-              <a href="https://arxiv.org/abs/2005.11401">
-                Retrieval-Augmented Generation for
-                Knowledge-Intensive NLP Tasks
-              </a>.
-              <em>NeurIPS</em>.
-            </p>
-          </section>
-
-          <section class="study-block" aria-labelledby="generative-learning">
-            <h4 id="generative-learning">
-              AI tutoring: better practice scores aren't the whole story
-            </h4>
-
-            <p>
-              Bastani and her coauthors' 2025 study used a randomized experiment
-              with nearly 1,000 high-school math students in Turkey. It compared
-              a general GPT-based interface, a tutor with learning safeguards,
-              and a control group. The general interface improved assisted
-              practice performance, but its group scored about 17% lower than
-              the control on the later unassisted exam. The guarded tutor largely
-              avoided that harm; its unassisted results were not significantly
-              better than the control's.
-            </p>
-
-            <p>
-              This changes how I'd evaluate an AI study tool. A polished answer
-              or a higher score while the tool is open doesn't prove the student
-              learned the method. I'd use hints, try the problem myself, and
-              then solve another one without assistance. The study was in a
-              particular school and subject, so it doesn't establish that every
-              AI tutor harms every learner.
-            </p>
-
-            <p class="study-source">
-              Bastani et al. (2025).
-              <a href="https://doi.org/10.1073/pnas.2422633122">
-                Generative AI Without Guardrails Can Harm Learning:
-                Evidence from High School Mathematics
-              </a>.
-              <em>PNAS</em>.
-            </p>
-          </section>
-
-          <p>
-            Together, these studies give me two checks for appropriate use:
-            is the answer grounded, and is the activity helping the person
-            build the skill they need? <strong>Human-in-the-loop review</strong>
-            means checking sources and reasoning, not just accepting confident
-            wording. For a club assistant I'd verify the facts before publication.
-            For learning I'd check what I can explain independently. Neither a
-            citation link nor a good prompt removes that responsibility.
-          </p>
-
-        </div>
-      </article>
-
+<section class="outcomes-container researched-outcomes" aria-label="Course Learning Outcomes">
+
+  <article id="lo1" class="outcome-card">
+    <span class="outcome-tag">History</span>
+    <h3>Explain key moments in the historical development of AI and ML and relate them to modern AI systems.</h3>
+    <section class="outcome-answer outcome-content" aria-labelledby="answer-lo1">
+      <h4 id="answer-lo1">My explanation</h4>
+      <p>AI's history makes more sense to me as a series of different ways to solve problems, rather than one machine getting smarter every year. In 1950, Alan Turing asked how we could judge machine intelligence through behavior. The Dartmouth workshop in 1956 helped establish AI as a field. Early symbolic systems such as Logic Theorist and General Problem Solver represented problems through symbols, rules, and search. That approach is useful when the rules are clear, but messy situations are harder to describe completely. Passing a conversation test also wouldn't prove that a system can see correctly, plan safely, or understand the consequences of an answer.</p>
+      <p>The next important change was how systems acquired useful knowledge. Expert systems relied on people putting specialized knowledge into rules. They could work well in a narrow area, but extending and maintaining those rules was difficult. The AI winters show why success on a limited task shouldn't become a promise of general intelligence. Statistical machine learning increasingly used examples to learn patterns instead. The two historical studies below make that contrast concrete: DENDRAL uses chemical knowledge to narrow possible explanations, while LeNet learns visual patterns from training examples. Their different strengths still matter when choosing a method for a current problem.</p>
+      <p>Deep learning didn't appear out of nowhere in 2012. AlexNet's image-recognition result built on earlier neural-network work, with data, architecture, training methods, and computing power all contributing. Transformers introduced in 2017 later supported major progress in language generation, including the systems behind the public chatbot boom in 2022. Newer methods haven't made rules or search pointless. For a tool that reads a workout notebook, I'd separate recognizing the handwriting, checking the arithmetic, and writing a recap. That connects the historical shifts to Week 2's distinction between a task and its mechanism: a convincing recap doesn't establish that the original numbers were read correctly.</p>
     </section>
 
-    <!-- EXISTING AI COLLABORATION LOG -->
+    <section class="outcome-evidence" aria-labelledby="evidence-lo1">
+      <h4 id="evidence-lo1" class="evidence-heading">Outside evidence</h4>
+    <div class="outcome-content">
+      <section class="study-block" aria-labelledby="history-dendral">
+        <h4 id="history-dendral">1969: DENDRAL and expert knowledge</h4>
+        <p>The DENDRAL paper by Buchanan, Sutherland, and Feigenbaum describes a program that proposed molecular structures from a compound's mass spectrum and chemical formula. It used chemistry knowledge to reject impossible explanations and narrow the search. It wasn't a chatbot or a system that understood every science problem. It was good at a specific task because useful knowledge was built into it.</p>
+        <p>This connects the symbolic AI from Week 1 to the expert-system approach that became important later. Instead of searching every possibility equally, domain knowledge helps decide what is worth checking. The tradeoff is that knowledge has to be supplied and maintained. For a modern lab assistant, I'd keep rules that reject chemically impossible results even if a learned model suggests the candidates. A fluent explanation wouldn't be enough to make a structure valid.</p>
+        <p class="study-source">Buchanan, Sutherland &amp; Feigenbaum (1969). <a href="https://digirepo.nlm.nih.gov/ext/document/101584906X920/PDF/101584906X920.pdf">Heuristic DENDRAL: A Program for Generating Explanatory Hypotheses in Organic Chemistry</a>.</p>
+      </section>
 
-    <section
-      id="citations"
-      class="citations-section"
-      aria-labelledby="citations-heading"
-    >
+      <section class="study-block" aria-labelledby="history-lenet">
+        <h4 id="history-lenet">1998: LeNet-5 and learning from images</h4>
+        <p>LeCun and his coauthors' 1998 paper explored document recognition with convolutional neural networks, including LeNet-5. Rather than writing a separate rule for every handwriting style, the network learned useful visual patterns from examples. The paper also described a deployed bank-check reader. Neural networks had practical uses well before the recent chatbot boom.</p>
+        <p>This gives more background to the deep-learning shift we covered with AlexNet in 2012. Learning visual features was already useful; later progress expanded what could be trained with more data and computing power. A current application I'd connect this to is reading handwritten workout logs. The image recognizer could extract digits, while ordinary code checks the totals. A model trained on clean digits might struggle with a blurry phone photo, so training performance alone wouldn't settle whether it works in that setting.</p>
+        <p class="study-source">LeCun, Bottou, Bengio &amp; Haffner (1998). <a href="https://bottou.org/papers/lecun-98h">Gradient-Based Learning Applied to Document Recognition</a>. <em>Proceedings of the IEEE</em>.</p>
+      </section>
+
+      <p>These moments make the history feel less like a list of inventions. DENDRAL puts knowledge into rules; LeNet learns patterns through training. Week 2's task-versus-mechanism distinction still matters: recognizing a number, checking it, and generating a written recap are different jobs. A modern system can combine approaches instead of expecting one model to handle everything.</p>
+    </div>
+    </section>
+  </article>
+
+  <article id="lo2" class="outcome-card">
+    <span class="outcome-tag">Ethics</span>
+    <h3>Identify and discuss ethical issues associated with AI and ML and their societal implications.</h3>
+    <section class="outcome-answer outcome-content" aria-labelledby="answer-lo2">
+      <h4 id="answer-lo2">My explanation</h4>
+      <p>An ethical issue can start before a model makes its first prediction. Someone chooses the goal, the training data, and what counts as a successful result. If the target is an imperfect <strong>proxy</strong>, the model can predict it accurately while still making unfair decisions about people. The health-care evidence below shows why I would ask what a score actually measures before accepting the label attached to it. The same question applies to a college support tool: attendance or past spending might be easy to record, but neither automatically measures who needs help. Choosing a convenient measurement is also a decision about whose situation gets represented.</p>
+      <p><strong>Fairness</strong> also means looking past one overall accuracy score. Errors can fall unevenly across groups, including groups defined by more than one characteristic. That is why the intersectional evaluation in Gender Shades matters. I'd want to know both who is harmed and what happens after an error, rather than assuming a good average makes a system acceptable. This connects to <strong>calibrated trust</strong>: trust should depend on the evidence, the stakes, how easily a result can be checked, and whether a mistake can be reversed. Giving someone the same automated rule doesn't guarantee that they face the same barriers or consequences.</p>
+      <p>Responsibility continues after deployment. People need a useful explanation, a way to correct information, and an appeal to someone with the authority to change the outcome. <strong>Human oversight</strong> only helps if the reviewer has enough time and knowledge to question the model. <strong>Privacy</strong>, consent, and <strong>dual-use</strong> are separate checks too: a tool introduced for one helpful purpose can enable a different, unwanted use. I'd ask what information is necessary, how long it is kept, and who can use it. The societal issue is bigger than one incorrect prediction because repeated decisions can affect access, opportunity, and people's willingness to trust an institution.</p>
+    </section>
+
+    <section class="outcome-evidence" aria-labelledby="evidence-lo2">
+      <h4 id="evidence-lo2" class="evidence-heading">Outside evidence</h4>
+    <div class="outcome-content">
+      <div class="ethics-cases">
+        <section class="ethics-case study-block" aria-labelledby="ethics-health">
+          <h4 id="ethics-health">Health care: the wrong proxy</h4>
+          <p>Obermeyer and his coauthors studied a health-care algorithm in 2019 and found that Black patients were sicker than White patients assigned the same risk score. The algorithm predicted spending as a stand-in for medical need. Because spending also reflected unequal access to care, being good at predicting costs did not make it fair at identifying who needed help.</p>
+          <p>This is <strong>algorithmic bias</strong> connected to a <strong>proxy variable</strong>. Removing race from an input list wouldn't automatically fix a target that already reflects inequality. My takeaway is to ask what the model is actually optimizing before trusting its accuracy score. For a college support program, I'd also question using past tutoring attendance as a proxy for need: students with less free time could look like they need less help. That's an application of the study's idea, not a finding about Drexel.</p>
+          <p class="study-source">Obermeyer et al. (2019). <a href="https://doi.org/10.1126/science.aax2342">Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations</a>. <em>Science</em>.</p>
+        </section>
+
+        <section class="ethics-case study-block" aria-labelledby="ethics-faces">
+          <h4 id="ethics-faces">Gender Shades: accuracy for whom?</h4>
+          <p>Buolamwini and Gebru's 2018 Gender Shades study evaluated three commercial gender-classification systems. Darker-skinned females had error rates as high as 34.7%, while the maximum for lighter-skinned males was 0.8%. Those are subgroup results for the systems tested then, not error rates for every facial-analysis tool today. The study classified gender labels from images; it was not testing identity matching.</p>
+          <p>This connects <strong>fairness</strong> to <strong>representation</strong> and <strong>intersectional bias</strong>. A single overall accuracy number can hide who gets the worst experience. If a campus service proposed using face-based classification, I'd ask why that classification is necessary, check subgroup errors, and offer a way to use the service without it. Better accuracy wouldn't settle the separate issues of consent, privacy, or whether inferring that attribute is appropriate.</p>
+          <p class="study-source">Buolamwini &amp; Gebru (2018). <a href="https://proceedings.mlr.press/v81/buolamwini18a.html">Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification</a>. <em>FAT / PMLR 81</em>.</p>
+        </section>
+      </div>
+
+      <div class="ethics-reflection">
+        <p><strong>Calibrated trust</strong> means matching trust to the evidence and the stakes. A person denied support needs an explanation, a way to correct information, and someone who can actually change the decision. A human clicking “approve” without questioning the model doesn't provide much oversight. These studies extend the screening and trust issues from class by showing two different places bias can enter: the prediction target and uneven performance across groups.</p>
+        <p><strong>Dual-use</strong> adds another concern. A camera introduced for convenient access could also enable tracking. That is a separate potential use I'd evaluate, not something these two studies proved happened. Whoever deploys the tool is still responsible for its purpose, data use, monitoring, and appeals.</p>
+      </div>
+    </div>
+    </section>
+  </article>
+
+  <article id="lo3" class="outcome-card">
+    <span class="outcome-tag">Search</span>
+    <h3>Describe how core AI techniques such as search and adversarial reasoning are used to model intelligent behavior.</h3>
+    <section class="outcome-answer outcome-content" aria-labelledby="answer-lo3">
+      <h4 id="answer-lo3">My explanation</h4>
+      <p>Search models intelligent behavior by turning a goal into a set of choices that can be explored. First, the problem needs an <strong>initial state</strong>, possible <strong>actions</strong>, a <strong>transition model</strong>, a <strong>goal test</strong>, and a <strong>path cost</strong>. What goes into the state matters: leaving out something that changes future actions can make a plan unreliable. For a simplified rover, position and orientation could matter, while the color of a rock wouldn't matter unless it changes how the terrain is handled. A planner also has to distinguish the cheapest route from the route with the fewest moves. Those goals only line up under particular cost rules.</p>
+      <p>The search strategy determines how the possibilities are explored. <strong>Breadth-first search</strong> checks shallower paths first and finds the fewest actions when every action has the same cost. <strong>Depth-first search</strong> follows a branch before backing up, so its first answer may be longer or more expensive. <strong>A*</strong> uses f(n) = g(n) + h(n), combining the cost already paid with an estimate of what remains. An admissible heuristic doesn't overestimate the remaining optimal cost. For graph search that closes states without reopening them, consistency is an important additional condition. A useful guess can save work, but a learned estimate isn't automatically a guarantee of an optimal or safe plan.</p>
+      <p><strong>Adversarial reasoning</strong> changes the problem because another decision-maker can respond. In <strong>minimax</strong>, a maximizing player chooses a move while accounting for a minimizing opponent's best reply. <strong>Alpha-beta pruning</strong> avoids exploring branches that cannot change the minimax result; it saves work without changing that result under the same search assumptions. Real security planning also involves limited resources, uncertain opponents, and strategies that shouldn't be predictable. The airport study below extends the idea through a Stackelberg model rather than using classroom minimax unchanged. The key distinction is whether the environment is simply being navigated or whether someone else is actively adapting to the plan.</p>
+    </section>
+
+    <section class="outcome-evidence" aria-labelledby="evidence-lo3">
+      <h4 id="evidence-lo3" class="evidence-heading">Outside evidence</h4>
+    <div class="outcome-content">
+      <section class="study-block" aria-labelledby="search-rover">
+        <h4 id="search-rover">Rover navigation: search with expensive safety checks</h4>
+        <p>Abcouwer and his coauthors' 2020 rover-navigation study looked at a bottleneck in Enhanced AutoNav: checking candidate routes for safe clearance takes computing time. They tested heuristics that rank promising paths before the detailed checks. In physics simulations, the approach could reduce safety-check calls and planning time while maintaining or improving successful traverses. The existing safety checks stayed in place; the study wasn't simply letting a model guess what was safe.</p>
+        <p>I can describe a simplified rover problem using Week 4's terms: the <strong>state</strong> includes position and orientation, <strong>actions</strong> are possible movements, the <strong>transition model</strong> predicts the next state, and the <strong>goal test</strong> checks arrival. A <strong>path cost</strong> could measure distance, time, or energy. Choosing fewer moves wouldn't necessarily minimize energy on rough terrain.</p>
+        <p class="study-source">Abcouwer et al. (2020, preprint). <a href="https://arxiv.org/abs/2011.06022">Machine Learning Based Path Planning for Improved Rover Navigation</a>.</p>
+      </section>
+
+      <p>For my simplified model, <strong>BFS</strong> would minimize actions only if each move had equal cost. <strong>DFS</strong> could reach a goal without finding the cheapest route. <strong>A*</strong> uses f(n) = g(n) + h(n). If cost is travel distance, straight-line distance is a reasonable lower bound because obstacles can force a longer route. The course's admissibility condition matters for optimality. A learned ranking estimate isn't automatically admissible, and I'm not claiming the rover study implemented this particular A* model.</p>
+
+      <section class="study-block" aria-labelledby="search-armor">
+        <h4 id="search-armor">Airport security: planning against a response</h4>
+        <p>Pita and his coauthors' 2008 ARMOR paper describes a deployed system for scheduling checkpoints and canine patrols at Los Angeles International Airport. Predictable coverage could be exploited by an adversary. ARMOR used a <strong>Bayesian Stackelberg game</strong> to choose weighted randomized schedules while accounting for different possible adversary types. Officers could also add practical constraints.</p>
+        <p>This takes Week 5's <strong>adversarial reasoning</strong> beyond a board game. The defender's choice changes what an opponent might do next. Randomizing doesn't mean treating every option equally; risks and resources still matter. ARMOR is not just minimax with a different name: it models a leader committing to a strategy and an opponent responding, including uncertainty about that opponent.</p>
+        <p class="study-source">Pita et al. (2008). <a href="https://cdn.aaai.org/AAAI/2008/AAAI08-331.pdf">ARMOR Security for Los Angeles International Airport</a>. <em>AAAI</em>.</p>
+      </section>
+
+      <p>To connect that idea back to <strong>minimax</strong>, suppose an illustrative security plan has possible outcomes worth 8 or 3, while another has outcomes worth 5 or 4. A worst-case decision chooses the second plan because max(min(8, 3), min(5, 4)) = 4. Those are explanation numbers, not ARMOR results. <strong>Alpha-beta pruning</strong> can skip branches that can't change a minimax choice, but it doesn't fix unrealistic payoffs or turn uncertain human behavior into a known game tree. The rover example searches around physical obstacles; the airport example must also anticipate another decision-maker.</p>
+    </div>
+    </section>
+  </article>
+
+  <article id="lo4" class="outcome-card">
+    <span class="outcome-tag">Learning Paradigms</span>
+    <h3>Explain fundamental machine learning approaches and distinguish between major learning paradigms.</h3>
+    <section class="outcome-answer outcome-content" aria-labelledby="answer-lo4">
+      <h4 id="answer-lo4">My explanation</h4>
+      <p>The main learning paradigms differ in the feedback available, not just in the algorithm's name. In <strong>supervised learning</strong>, each training observation has features and a target. <strong>Regression</strong> predicts a numerical quantity, while <strong>classification</strong> predicts a category. A linear regression model combines feature values with weights and a bias; least squares measures squared residuals, and gradient descent can adjust parameters to reduce loss. A decision tree instead chooses splits and makes predictions at its leaves. Whichever model is used, I'd evaluate <strong>generalization</strong> on separate data. Fitting the training set closely can mean <strong>overfitting</strong>, and leaking test information into training can make the evaluation look better than it really is.</p>
+      <p>In <strong>unsupervised learning</strong>, there are no target labels telling the model which answer each example should have. The aim might be to find groups of similar observations. With <strong>K-means</strong>, points are assigned to nearby centroids, and the centroids are updated from their assigned points. The choice of K, the starting centroids, and feature scaling can change the grouping. <strong>Agglomerative clustering</strong> starts with separate observations and merges clusters into a hierarchy. A distance measure is part of the definition of similarity, so a feature measured on a much larger scale can dominate. Finding a cluster doesn't prove that it corresponds to a meaningful real-world category, such as a confirmed planet.</p>
+      <p><strong>Reinforcement learning</strong> involves an agent choosing actions, moving through states, and receiving rewards. A <strong>policy</strong> guides action choices, while a value estimate concerns expected future return. The learning rate controls how strongly an update changes an estimate, and the discount factor changes how future rewards are weighted. <strong>Exploration</strong> tries alternatives, while <strong>exploitation</strong> uses what currently looks promising. The reward has to match the intended goal; optimizing a convenient score can encourage unwanted behavior. The two studies below help distinguish labeled signal classification from learning a sequence of program-building actions. Supervised methods, clustering, and reinforcement learning can exist in one larger system, but they answer different questions and need different evaluations.</p>
+    </section>
+
+    <section class="outcome-evidence" aria-labelledby="evidence-lo4">
+      <h4 id="evidence-lo4" class="evidence-heading">Outside evidence</h4>
+    <div class="outcome-content">
+      <section class="study-block" aria-labelledby="learning-kepler">
+        <h4 id="learning-kepler">Kepler signals: learning from labeled examples</h4>
+        <p>Shallue and Vanderburg's paper, first posted in 2017, trained a convolutional neural network to distinguish likely planet-transit signals from false positives in Kepler data. The researchers used it to identify candidates and statistically validated two new planets, including Kepler-90i. A model score helped direct the investigation; it wasn't the entire confirmation process.</p>
+        <p>This is <strong>supervised learning</strong>: the training examples have target labels. The input is a representation of changes in a star's brightness, and the classification concerns whether a signal is planet-like. It connects to Week 8's distinction between <strong>classification</strong> and <strong>regression</strong>. Predicting a category is different from predicting a numerical quantity such as a duration. A neural network learns weights through training; a decision tree instead learns splits that divide examples into leaves.</p>
+        <p class="study-source">Shallue &amp; Vanderburg (2017 preprint; 2018 journal article). <a href="https://arxiv.org/abs/1712.05044">Identifying Exoplanets with Deep Learning</a>. <em>The Astronomical Journal</em>.</p>
+      </section>
+
+      <p>I'd judge <strong>generalization</strong> on separate signals, rather than treating training performance as proof it found planets. <strong>Overfitting</strong> would mean learning details that don't carry over. Class imbalance also matters: a model that usually says “not a planet” could look accurate while missing the rare signals researchers actually want.</p>
+      <p><strong>Unsupervised learning</strong> would ask a different question about this setting. As a proposed comparison, I could group signals by features such as dip depth and duration without supplying planet labels. <strong>K-means</strong> would assign observations to nearby centroids and update those centroids. Feature scaling matters because hours and relative brightness use different units; initialization can also change the result. <strong>Agglomerative clustering</strong> would build a hierarchy by merging clusters. Either way, a cluster is a similarity group, not a confirmed planet category. This is my comparison of methods, not an experiment reported in the Kepler paper.</p>
+
+      <section class="study-block" aria-labelledby="learning-alphadev">
+        <h4 id="learning-alphadev">AlphaDev: learning through rewards</h4>
+        <p>Mankowitz and his coauthors' 2023 AlphaDev study used <strong>deep reinforcement learning</strong> to discover improved small sorting routines. The agent built programs by selecting assembly instructions. Rewards reflected correctness and efficiency, and some discovered routines were incorporated into LLVM's C++ sorting library. The result concerned particular low-level routines, not a claim that every sorting problem suddenly became faster by the same amount.</p>
+        <p>Here the <strong>state</strong> includes the partial program and its execution information, an <strong>action</strong> adds an instruction, and a <strong>policy</strong> guides choices. That matches Week 6's state–action–reward framework. <strong>Exploration</strong> tries alternatives; <strong>exploitation</strong> follows promising choices. Reward design matters: a fast program that sorts incorrectly shouldn't count as a good solution. Deep reinforcement learning also isn't the same implementation as our small Q-table exercise.</p>
+        <p class="study-source">Mankowitz et al. (2023). <a href="https://www.nature.com/articles/s41586-023-06004-9">Faster Sorting Algorithms Discovered Using Deep Reinforcement Learning</a>. <em>Nature</em>.</p>
+      </section>
+
+      <p>The feedback separates the paradigms: supervised learning uses targets, unsupervised learning uses structure without target labels, and reinforcement learning uses rewards for actions. Checking AlphaDev's output against a sorted answer doesn't make the whole process ordinary supervised classification; the agent is choosing a sequence of instructions whose consequences affect its return.</p>
+    </div>
+    </section>
+  </article>
+
+  <article id="lo5" class="outcome-card">
+    <span class="outcome-tag">Generative AI</span>
+    <h3>Describe how generative AI and large language models operate at a conceptual level and evaluate their appropriate use.</h3>
+    <section class="outcome-answer outcome-content" aria-labelledby="answer-lo5">
+      <h4 id="answer-lo5">My explanation</h4>
+      <p>A <strong>large language model</strong> generates text using patterns learned during training. Text is divided into <strong>tokens</strong>, which can be whole words or smaller pieces, and numerical representations help the model use those tokens in context. In a transformer, attention relates parts of the available context as the model predicts possible next tokens. Repeating that process builds an answer. Sampling can produce different wording from the same prompt, which is <strong>non-determinism</strong>. That isn't the same as a <strong>hallucination</strong>, where the answer contains false or unsupported material. A response can sound natural and still get an important detail wrong because fluent continuation and factual verification are different requirements.</p>
+      <p>The information available at answer time also matters. A <strong>context window</strong> limits how much input a model can consider at once. An earlier correction may be unavailable if it is left out of the current context. <strong>Retrieval-augmented generation</strong>, or RAG, can supply relevant passages from an external collection before generation. <strong>Fine-tuning</strong> instead changes model parameters through additional training, although a system can use both methods. For a club assistant, I'd want answers grounded in the latest approved event document, with a source I can inspect. Retrieval still needs checking: it can return the wrong document, and the generator can misrepresent a correct passage. A citation's presence alone doesn't establish that it supports the answer.</p>
+      <p>Appropriate use depends on what the person is trying to achieve and what a mistake would cost. Rewording a checked announcement is easier to verify than relying on an unfamiliar explanation to make an important decision. For studying, the goal should be understanding that remains when the assistant is gone. The tutoring study below makes that distinction relevant to this portfolio: better performance with a tool open isn't automatically evidence of independent learning. <strong>Human-in-the-loop review</strong> means actually checking the facts and reasoning, not just approving polished text. I'd evaluate a study assistant through hints, explanations, and a later unaided problem, and I'd verify an announcement before any agent or tool publishes it.</p>
+    </section>
+
+    <section class="outcome-evidence" aria-labelledby="evidence-lo5">
+      <h4 id="evidence-lo5" class="evidence-heading">Outside evidence</h4>
+    <div class="outcome-content">
+      <p>A large language model works with <strong>tokens</strong>, numerical representations, and learned relationships in context. A transformer uses attention to relate parts of that context, then predicts possible next tokens to build an answer. Sampling can produce different wording from the same prompt. That <strong>non-determinism</strong> is different from a <strong>hallucination</strong>, where the answer includes false or unsupported content. Fluent wording by itself doesn't establish correctness.</p>
+
+      <section class="study-block" aria-labelledby="generative-rag">
+        <h4 id="generative-rag">RAG: giving generation something to check against</h4>
+        <p>Lewis and his coauthors' 2020 study combined a pretrained generator with a retriever that searched an indexed collection of Wikipedia passages. Their <strong>retrieval-augmented generation (RAG)</strong> models improved results on knowledge-intensive tasks and produced more factual language than the parametric-only baseline they compared against. That is a result for the models and tasks studied, not a guarantee that retrieval removes every hallucination.</p>
+        <p>I'd apply this to a college club's question-answering assistant. It could retrieve an approved event document before answering a question about the room or fee. <strong>Embeddings</strong> could help locate relevant passages, which then become part of the generator's context. An outdated document could still support an outdated answer, so I'd check the document date and whether the answer actually follows from it. Retrieval supplies information at answer time; <strong>fine-tuning</strong> changes model weights through training. The original study also trained its combined models, so those techniques aren't mutually exclusive.</p>
+        <p class="study-source">Lewis et al. (2020). <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. <em>NeurIPS</em>.</p>
+      </section>
+
+      <section class="study-block" aria-labelledby="generative-learning">
+        <h4 id="generative-learning">AI tutoring: better practice scores aren't the whole story</h4>
+        <p>Bastani and her coauthors' 2025 study used a randomized experiment with nearly 1,000 high-school math students in Turkey. It compared a general GPT-based interface, a tutor with learning safeguards, and a control group. The general interface improved assisted practice performance, but its group scored about 17% lower than the control on the later unassisted exam. The guarded tutor largely avoided that harm; its unassisted results were not significantly better than the control's.</p>
+        <p>This changes how I'd evaluate an AI study tool. A polished answer or a higher score while the tool is open doesn't prove the student learned the method. I'd use hints, try the problem myself, and then solve another one without assistance. The study was in a particular school and subject, so it doesn't establish that every AI tutor harms every learner.</p>
+        <p class="study-source">Bastani et al. (2025). <a href="https://doi.org/10.1073/pnas.2422633122">Generative AI Without Guardrails Can Harm Learning: Evidence from High School Mathematics</a>. <em>PNAS</em>.</p>
+      </section>
+
+      <p>Together, these studies give me two checks for appropriate use: is the answer grounded, and is the activity helping the person build the skill they need? <strong>Human-in-the-loop review</strong> means checking sources and reasoning, not just accepting confident wording. For a club assistant I'd verify the facts before publication. For learning I'd check what I can explain independently. Neither a citation link nor a good prompt removes that responsibility.</p>
+    </div>
+    </section>
+  </article>
+
+</section>
+
+
+    <section id="citations" class="citations-section" aria-labelledby="citations-heading">
       <h2 id="citations-heading">
-        <svg
-          style="width: 22px; height: 22px; fill: none; stroke: var(--accent-purple); stroke-width: 2;"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
+        <svg style="width: 22px; height: 22px; fill: none; stroke: var(--accent-purple); stroke-width: 2;" viewBox="0 0 24 24">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="16" x2="12" y2="12"></line>
           <line x1="12" y1="8" x2="12.01" y2="8"></line>
         </svg>
         AI Citations &amp; Collaboration Log
       </h2>
-
       <p class="subtitle">
-        Documentation of AI tool collaboration, human prompts, and development
-        history in compliance with academic policies.
+        Documentation of AI tool collaboration, human prompts, and development history in compliance with academic policies.
       </p>
 
       <div class="citation-box">
-
         <div class="citation-meta-grid">
-
           <div class="citation-meta-item">
             <span>Tool &amp; Version</span>
             <strong>Gemini Auto 09/23/26</strong>
           </div>
-
           <div class="citation-meta-item">
             <span>Date</span>
             <strong>09/23/26</strong>
           </div>
-
         </div>
 
         <div class="citation-field">
           <span class="citation-field-title">Purpose:</span>
-          <p>
-            I utilized the AI to help me create my ideas onto my website.
-            I went back and forth finalizing the ideas.
-          </p>
+          <p>I utilized the AI to help me create my ideas onto my website. I went back and forth finalizing the ideas.</p>
         </div>
 
         <div class="citation-field">
           <span class="citation-field-title">AI’s Contribution:</span>
-          <p>
-            The AI had created a website utilizing HTML and CSS creating
-            a website for my needs.
-          </p>
+          <p>The AI had created a website utilizing HTML and CSS creating a website for my needs.</p>
         </div>
 
         <div class="citation-field">
           <span class="citation-field-title">Human Contributions:</span>
-          <p>
-            I prompted the AI with guidance to build my website based on my
-            needs. I showcased the requirements and worked with the AI to
-            build the website.
-          </p>
+          <p>I prompted the AI with guidance to build my website based on my needs. I showcased the requirements and worked with the AI to build the website.</p>
         </div>
 
         <div class="transcript-wrapper">
           <span class="citation-field-title">Transcript:</span>
-
           <div class="transcript-box"><strong>[User Prompt]</strong>
 Hi! I'm currently working on Lab 1 for my CS 180 course and need your help generating the starter HTML and CSS code for my personal course portfolio. I want the site to feature a modern, bold, and clean aesthetic with a deep blue and purple color scheme. On the main page, please create a designated layout for my "About Me" bio (which I'll write and drop in myself) paired with a sleek, circular blank avatar/profile placeholder right next to it. For navigation, include a clean header bar with short labels linking to my About Me section, an AI Citations page, and five distinct learning outcome sections. Each of those five sections should begin with its full outcome sentence as the main heading, followed by the placeholder text "Evidence coming soon" underneath for now. Please keep everything in pure, HTML and provide the complete HTML and CSS files ready to upload. Make it in website form 
 
@@ -1573,7 +530,6 @@ What Has Been Built:
 • Five Learning Outcome Sections: Each starts with its full outcome sentence as the heading, followed by the exact "Evidence coming soon" indicator.
 • AI Citations Section: Dedicated block detailing AI tool usage in compliance with academic policies.
 • Pure &amp; Self-Contained: Built with 100% semantic HTML5 and vanilla CSS (no external CSS or JS frameworks). Simply replace the placeholder texts with your details when you're ready!</div>
-
         </div>
       </div>
     </section>
@@ -1581,10 +537,7 @@ What Has Been Built:
   </main>
 
   <footer class="site-footer">
-    <p>
-      &copy; 2026 Nishchal Gurram &bull;
-      <span>CS 180 Portfolio &bull; Fall 2026</span>
-    </p>
+    <p>&copy; 2026 Nishchal Gurram &bull; <span>CS 180 Portfolio &bull; Fall 2026</span></p>
   </footer>
 
 </body>
