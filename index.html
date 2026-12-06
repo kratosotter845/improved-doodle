@@ -193,6 +193,9 @@ body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-co
 @media(max-width:980px) { .nav-links { justify-content: center; } }
 @media(max-width:640px) { .outcome-answer { padding: 1rem; } .source-group { padding: 1.25rem; } }
 
+
+/* Let wrapped navigation grow without an internal scrollbar. */
+.nav-links { overflow: visible; max-width: none; }
 </style>
 </head>
 <body>
