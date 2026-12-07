@@ -556,7 +556,345 @@ What Has Been Built:
 
 • AI Citations Section: Dedicated block detailing AI tool usage in compliance with academic policies.
 
-• Pure &amp; Self-Contained: Built with 100% semantic HTML5 and vanilla CSS (no external CSS or JS frameworks). Simply replace the placeholder texts with your details when you're ready!</div>
+• Pure &amp; Self-Contained: Built with 100% semantic HTML5 and vanilla CSS (no external CSS or JS frameworks). Simply replace the placeholder texts with your details when you're ready!
+
+<strong>[User Prompt]</strong>
+This starter layout looks super clean—thank you! Now that I have the structure ready, could you help me update the code to fill in my "About Me" section and log this conversation in the AI Citations block?
+
+<strong>[AI Response]</strong>
+I have updated your index.html file with your personalized "About Me" bio, configured the avatar frame to load your profile.jpg image cleanly, and added the structured academic citation entry for this session.
+- Populated "About Me" Section: Integrated your background as an AI &amp; Machine Learning freshman at Drexel University from New Jersey, along with your focus on practical AI development and fitness.
+- Image Avatar Integration: Replaced the placeholder SVG with &lt;img src="profile.jpg" alt="Profile Photo"&gt; inside the circular container, applying object-fit: cover; in the CSS so your photo fills the frame without stretching or distortion.
+- AI Collaboration Log: Added a formatted citation entry under the AI Citations section documenting the date, model, prompt intent, and the boundary between AI-generated layout code and your original written content.
+HTML
+```
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;CS 180 Portfolio&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg-navy: #0a0e1a;
+      --surface-card: #12182b;
+      --surface-hover: #182038;
+      --accent-purple: #8b5cf6;
+      --accent-indigo: #4f46e5;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(139, 92, 246, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.15) 0%, transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    nav {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a.cite-btn {
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-purple));
+      color: #ffffff;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .nav-links a.cite-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* About Me Hero Card */
+    .about-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-wrapper {
+      flex-shrink: 0;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #60a5fa, var(--accent-purple));
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background-color: var(--bg-navy);
+    }
+
+    .about-text h1 {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Learning Outcome &amp; Citation Sections */
+    .content-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 2rem;
+      scroll-margin-top: 5.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .content-card:hover {
+      border-color: rgba(139, 92, 246, 0.55);
+    }
+
+    .lo-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.15);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+
+    .content-card h2 {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .placeholder-box {
+      padding: 1.1rem 1.25rem;
+      background: rgba(10, 14, 26, 0.55);
+      border-left: 3px solid var(--accent-purple);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Citation Log Styling */
+    .citation-entry {
+      background: rgba(10, 14, 26, 0.6);
+      border: 1px solid rgba(96, 165, 250, 0.2);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .citation-entry p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .citation-entry strong {
+      color: #e5e7eb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 720px) {
+      .about-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;nav&gt;
+      &lt;a href="#about" class="nav-brand"&gt;CS 180 Portfolio&lt;/a&gt;
+      &lt;ul class="nav-links"&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;About Me&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#lo1"&gt;LO 1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#lo2"&gt;LO 2&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#lo3"&gt;LO 3&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#lo4"&gt;LO 4&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#lo5"&gt;LO 5&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#citations" class="cite-btn"&gt;AI Citations&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;!-- About Me Section --&gt;
+    &lt;section id="about" class="about-card"&gt;
+      &lt;div class="avatar-wrapper"&gt;
+        &lt;img src="profile.jpg" alt="Profile Photo"&gt;
+      &lt;/div&gt;
+      &lt;div class="about-text"&gt;
+        &lt;h1&gt;About Me&lt;/h1&gt;
+        &lt;p&gt;
+          Hi! I'm a freshman majoring in Artificial Intelligence and Machine Learning at Drexel University, originally from New Jersey. I'm passionate about building practical AI tools, experimenting with Python and core web fundamentals, and understanding how intelligent systems solve real-world problems.
+        &lt;/p&gt;
+        &lt;p&gt;
+          Outside of coursework and coding projects, I stay focused and balanced through regular weightlifting and running. This portfolio documents my technical growth and reflections across the core learning outcomes of CS 180.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Learning Outcome 1 --&gt;
+    &lt;section id="lo1" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Learning Outcome 1&lt;/span&gt;
+      &lt;h2&gt;Explain the foundational concepts, history, and real-world applications of computer science and artificial intelligence.&lt;/h2&gt;
+      &lt;div class="placeholder-box"&gt;Evidence coming soon&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Learning Outcome 2 --&gt;
+    &lt;section id="lo2" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Learning Outcome 2&lt;/span&gt;
+      &lt;h2&gt;Design, implement, and debug structured programs using core algorithmic thinking and software development practices.&lt;/h2&gt;
+      &lt;div class="placeholder-box"&gt;Evidence coming soon&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Learning Outcome 3 --&gt;
+    &lt;section id="lo3" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Learning Outcome 3&lt;/span&gt;
+      &lt;h2&gt;Evaluate the ethical, societal, and privacy implications of emerging computing technologies and AI systems.&lt;/h2&gt;
+      &lt;div class="placeholder-box"&gt;Evidence coming soon&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Learning Outcome 4 --&gt;
+    &lt;section id="lo4" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Learning Outcome 4&lt;/span&gt;
+      &lt;h2&gt;Collaborate effectively in technical environments and communicate complex computing ideas to diverse audiences.&lt;/h2&gt;
+      &lt;div class="placeholder-box"&gt;Evidence coming soon&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Learning Outcome 5 --&gt;
+    &lt;section id="lo5" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Learning Outcome 5&lt;/span&gt;
+      &lt;h2&gt;Apply self-directed learning strategies and appropriate digital tools to solve unfamiliar technical challenges.&lt;/h2&gt;
+      &lt;div class="placeholder-box"&gt;Evidence coming soon&lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- AI Citations Section --&gt;
+    &lt;section id="citations" class="content-card"&gt;
+      &lt;span class="lo-badge"&gt;Academic Integrity&lt;/span&gt;
+      &lt;h2&gt;AI Citations &amp; Collaboration Log&lt;/h2&gt;
+      &lt;div class="citation-entry"&gt;
+        &lt;p&gt;&lt;strong&gt;Tool &amp; Model:&lt;/strong&gt; Google Gemini&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;Date:&lt;/strong&gt; September 23, 2026&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;Usage Description:&lt;/strong&gt; Used to generate the initial semantic HTML5 structure, responsive CSS styling, and deep blue/purple color palette for Lab 1, as well as to integrate my custom bio text into the layout. All personal biographical details, uploaded media, and future learning outcome artifacts are authored independently by me.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;CS 180 Personal Course Portfolio &amp;bull; Built with Semantic HTML5 &amp;amp; Vanilla CSS&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+
+```
+Just place your profile.jpg file in the exact same root directory as index.html in your GitHub repository so the image renders properly on GitHub Pages. Let me know if you want to adjust any of the spacing or add links to your GitHub or LinkedIn!</div>
 
         </div>
 
